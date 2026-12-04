@@ -358,6 +358,128 @@
       box-shadow: 0 12px 24px rgba(16, 185, 129, 0.45);
     }
 
+    .btn-end {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #1f1402;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-end:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(251, 191, 36, 0.45);
+    }
+
+    /* ==================== END / THANK YOU SCREEN ==================== */
+    .end-screen {
+      text-align: center;
+      padding: 64px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .end-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.14), transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(34, 211, 238, 0.12), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.12), transparent 45%);
+      pointer-events: none;
+    }
+
+    .end-content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .end-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .end-title {
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 18px;
+      background: linear-gradient(120deg, #ffffff 10%, #67e8f9 55%, #fde68a 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .end-subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .music-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(16, 38, 63, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      padding: 10px 20px;
+      margin-bottom: 32px;
+      color: #e0f2fe;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      height: 6px;
+      border-radius: 2px;
+      background: #38bdf8;
+      animation: eqBounce 0.9s infinite ease-in-out;
+    }
+
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bars span:nth-child(4) { animation-delay: 0.15s; }
+
+    .eq-bars.paused span {
+      animation-play-state: paused;
+      height: 4px;
+      opacity: 0.5;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+
+    .end-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
     /* ==================== MAIN BOARD (GIAO DIỆN CHÍNH) ==================== */
     .board-topbar {
       display: flex;
@@ -956,6 +1078,7 @@
           <button id="btn-sound" class="btn btn-secondary" type="button" aria-pressed="true">🔊 Âm thanh: Bật</button>
           <button id="btn-fullscreen-board" class="btn btn-secondary" type="button">⛶ Toàn màn hình</button>
           <button id="btn-reset" class="btn btn-secondary" type="button">↺ Làm lại</button>
+          <button id="btn-end" class="btn btn-end" type="button">🎬 The end</button>
         </div>
       </div>
 
@@ -1012,7 +1135,35 @@
         </button>
       </div>
     </section>
+
+    <!-- Giao diện kết thúc: The end -->
+    <section id="end-screen" class="screen end-screen">
+      <div class="end-glow" aria-hidden="true"></div>
+      <div class="end-content">
+        <div class="end-badge">Nhóm 3 &bull; Kết Thúc Bài Thuyết Trình</div>
+        <h2 class="end-title">Xin cảm ơn cô và các bạn đã lắng nghe!</h2>
+        <p class="end-subtitle">
+          Chuyên đề: Ứng Dụng Sóng Siêu Âm Trong Y Tế &bull; Rất mong nhận được góp ý từ cô và các bạn.
+        </p>
+
+        <div class="music-pill">
+          <div id="eq-bars" class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <span id="music-status-text">Đang phát nhạc nền</span>
+        </div>
+
+        <div class="end-actions">
+          <button id="btn-end-music" class="btn btn-secondary" type="button">⏸ Tạm dừng nhạc</button>
+          <button id="btn-end-back" class="btn btn-primary" type="button" style="padding: 12px 24px; font-size: 0.98rem;">
+            &larr; Quay lại bảng 8 ô
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <audio id="end-music" src="./music.mp3" loop preload="auto"></audio>
 
   <script>
     const QUESTIONS = [
@@ -1118,7 +1269,8 @@
     const screens = {
       start: document.getElementById("start-screen"),
       board: document.getElementById("board-screen"),
-      question: document.getElementById("question-screen")
+      question: document.getElementById("question-screen"),
+      end: document.getElementById("end-screen")
     };
 
     const tilesGrid = document.getElementById("tiles-grid");
@@ -1140,6 +1292,11 @@
       document.getElementById("btn-fullscreen-start"),
       document.getElementById("btn-fullscreen-board")
     ];
+
+    const endMusic = document.getElementById("end-music");
+    const eqBars = document.getElementById("eq-bars");
+    const musicStatusText = document.getElementById("music-status-text");
+    const btnEndMusic = document.getElementById("btn-end-music");
 
     function ensureAudioContext() {
       if (!state.audioCtx) {
@@ -1479,12 +1636,56 @@
       btnSound.setAttribute("aria-pressed", String(state.soundEnabled));
     });
 
+    function syncMusicUI(isPlaying) {
+      eqBars.classList.toggle("paused", !isPlaying);
+      musicStatusText.textContent = isPlaying ? "Đang phát nhạc nền" : "Nhạc nền đang tạm dừng";
+      btnEndMusic.textContent = isPlaying ? "⏸ Tạm dừng nhạc" : "▶ Phát tiếp nhạc";
+    }
+
+    function openEndScreen() {
+      cancelRandomSpin();
+      showScreen("end");
+      endMusic.currentTime = 0;
+      endMusic.volume = 0.8;
+      const playPromise = endMusic.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(() => syncMusicUI(true)).catch(() => syncMusicUI(false));
+      } else {
+        syncMusicUI(!endMusic.paused);
+      }
+    }
+
+    function stopEndMusic() {
+      endMusic.pause();
+      endMusic.currentTime = 0;
+      syncMusicUI(false);
+    }
+
     document.getElementById("btn-reset").addEventListener("click", resetQuiz);
     document.getElementById("btn-replay").addEventListener("click", resetQuiz);
     document.getElementById("btn-back").addEventListener("click", returnToBoard);
     btnReturnNow.addEventListener("click", returnToBoard);
 
+    document.getElementById("btn-end").addEventListener("click", openEndScreen);
+    document.getElementById("btn-end-back").addEventListener("click", () => {
+      stopEndMusic();
+      returnToBoard();
+    });
+    btnEndMusic.addEventListener("click", () => {
+      if (endMusic.paused) {
+        endMusic.play().then(() => syncMusicUI(true)).catch(() => syncMusicUI(false));
+      } else {
+        endMusic.pause();
+        syncMusicUI(false);
+      }
+    });
+
     document.addEventListener("keydown", (e) => {
+      if (screens.end.classList.contains("active") && e.key === "Escape") {
+        stopEndMusic();
+        returnToBoard();
+        return;
+      }
       if (!screens.question.classList.contains("active")) return;
       if (e.key === "Escape") {
         returnToBoard();
