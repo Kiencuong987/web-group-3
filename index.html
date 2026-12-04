@@ -1,0 +1,1503 @@
+<!-- C:\Users\MSI\.gemini\antigravity\scratch\ultrasound-quiz\index.html -->
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhóm 3 — Trắc Nghiệm Sóng Siêu Âm Trong Y Tế</title>
+  <style>
+    :root {
+      --bg-deep: #040d18;
+      --bg-panel: #0b1b2e;
+      --bg-card: #10263f;
+      --bg-card-hover: #163354;
+      --border-subtle: rgba(56, 189, 248, 0.2);
+      --border-strong: rgba(56, 189, 248, 0.55);
+      --text-main: #f8fafc;
+      --text-muted: #9db7d1;
+      --accent: #22d3ee;
+      --accent-2: #38bdf8;
+      --gold: #fbbf24;
+      --success: #10b981;
+      --success-bright: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.22);
+      --error: #ef4444;
+      --error-bright: #f87171;
+      --error-bg: rgba(239, 68, 68, 0.2);
+      --shadow-xl: 0 28px 70px rgba(0, 0, 0, 0.55);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(34, 211, 238, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.14), transparent 44%),
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 50%),
+        linear-gradient(155deg, #030912 0%, #071526 52%, #05101d 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Subtle medical grid backdrop for projector depth */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1080px;
+      background: linear-gradient(165deg, rgba(13, 30, 50, 0.94), rgba(8, 20, 35, 0.96));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      padding: 36px 40px;
+      animation: screenIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes screenIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ==================== START SCREEN ==================== */
+    .start-screen {
+      padding: 52px 44px;
+      display: none;
+    }
+
+    .start-screen.active {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .group-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(56, 189, 248, 0.1));
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      color: #67e8f9;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .group-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .start-title {
+      font-size: clamp(2rem, 3.8vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .start-title span {
+      background: linear-gradient(120deg, #38bdf8, #2dd4bf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .start-desc {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .start-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .meta-card {
+      background: rgba(16, 38, 63, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 14px;
+    }
+
+    .meta-card strong {
+      display: block;
+      font-size: 1.18rem;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .meta-card span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .start-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Sonar visual panel on start screen */
+    .sonar-panel {
+      position: relative;
+      background: radial-gradient(circle at center, rgba(34, 211, 238, 0.14) 0%, rgba(10, 26, 44, 0.85) 70%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 24px;
+      padding: 36px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      min-height: 320px;
+    }
+
+    .sonar-rings {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .sonar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(34, 211, 238, 0.35);
+      animation: pulseRing 3s infinite ease-out;
+    }
+
+    .sonar-ring:nth-child(2) {
+      animation-delay: 1s;
+    }
+
+    .sonar-ring:nth-child(3) {
+      animation-delay: 2s;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.45);
+        opacity: 0.9;
+      }
+
+      100% {
+        transform: scale(1.18);
+        opacity: 0;
+      }
+    }
+
+    .sonar-core {
+      position: relative;
+      z-index: 2;
+      width: 92px;
+      height: 92px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(16, 185, 129, 0.22));
+      border: 1.5px solid rgba(103, 232, 249, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 36px rgba(34, 211, 238, 0.28);
+    }
+
+    .sonar-core svg {
+      width: 46px;
+      height: 46px;
+      stroke: #67e8f9;
+    }
+
+    .sonar-caption {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #e0f2fe;
+      margin-bottom: 4px;
+    }
+
+    .sonar-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: 14px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+      color: #031525;
+      padding: 15px 32px;
+      font-size: 1.06rem;
+      box-shadow: 0 12px 30px rgba(14, 165, 233, 0.36);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(34, 211, 238, 0.48);
+    }
+
+    .btn-secondary {
+      background: rgba(16, 38, 63, 0.9);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 15px;
+      font-size: 0.9rem;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-random {
+      background: linear-gradient(135deg, #38bdf8, #2dd4bf);
+      color: #041824;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 20px rgba(45, 212, 191, 0.28);
+    }
+
+    .btn-random:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(45, 212, 191, 0.4);
+    }
+
+    .btn-random:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-success-return {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: #032217;
+      padding: 11px 20px;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-success-return:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(16, 185, 129, 0.45);
+    }
+
+    /* ==================== MAIN BOARD (GIAO DIỆN CHÍNH) ==================== */
+    .board-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+    }
+
+    .board-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .group-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+      color: #031524;
+      font-weight: 900;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      padding: 8px 14px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.3);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .board-heading h2 {
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .board-heading p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 2px;
+    }
+
+    .board-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* Presentation status strip */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: rgba(6, 17, 30, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 16px;
+      padding: 13px 18px;
+      margin-bottom: 24px;
+    }
+
+    .progress-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 210px;
+    }
+
+    .progress-badge {
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: #67e8f9;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .progress-label {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #dbeafe;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 11px;
+      background: rgba(148, 179, 206, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22d3ee, #10b981);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+    }
+
+    /* 8 Presentation Tiles */
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .tile {
+      position: relative;
+      background: linear-gradient(160deg, rgba(20, 48, 79, 0.95), rgba(10, 25, 44, 0.96));
+      border: 1.5px solid rgba(56, 189, 248, 0.24);
+      border-radius: 22px;
+      padding: 24px 16px 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease, background 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 186px;
+      color: var(--text-main);
+      font-family: inherit;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+
+    .tile:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 34px rgba(34, 211, 238, 0.22);
+    }
+
+    .tile:hover::after {
+      opacity: 1;
+    }
+
+    .tile.picking {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.4), 0 16px 32px rgba(251, 191, 36, 0.26);
+      transform: scale(1.04);
+    }
+
+    .tile.solved {
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.42), rgba(5, 120, 87, 0.38));
+      border-color: var(--success-bright);
+      box-shadow: 0 14px 32px rgba(16, 185, 129, 0.28);
+    }
+
+    .tile.solved:hover {
+      border-color: #6ee7b7;
+      box-shadow: 0 18px 38px rgba(16, 185, 129, 0.4);
+    }
+
+    .tile-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      z-index: 1;
+    }
+
+    .tile.solved .tile-header {
+      color: #a7f3d0;
+    }
+
+    .tile-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(148, 179, 206, 0.45);
+    }
+
+    .tile.solved .tile-dot {
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+    }
+
+    .tile-num {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.2), rgba(14, 165, 233, 0.1));
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #67e8f9;
+      margin: 10px 0;
+      z-index: 1;
+      transition: transform 0.2s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .tile:hover .tile-num {
+      transform: scale(1.06);
+    }
+
+    .tile.solved .tile-num {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      border-color: #a7f3d0;
+      color: #022c22;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    .tile-footer {
+      z-index: 1;
+    }
+
+    .tile-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+      color: #ffffff;
+    }
+
+    .tile-status {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .tile.solved .tile-status {
+      color: #d1fae5;
+    }
+
+    .board-footer-note {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      padding-top: 14px;
+      border-top: 1px solid rgba(56, 189, 248, 0.12);
+    }
+
+    .complete-banner {
+      display: none;
+      margin-top: 22px;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(34, 211, 238, 0.16));
+      border: 1.5px solid var(--success-bright);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.18);
+    }
+
+    .complete-banner.show {
+      display: flex;
+    }
+
+    .complete-banner strong {
+      font-size: 1.1rem;
+      color: #ecfdf5;
+    }
+
+    .complete-banner span {
+      display: block;
+      font-size: 0.92rem;
+      color: #bbf7d0;
+      margin-top: 2px;
+    }
+
+    /* ==================== QUESTION SCREEN ==================== */
+    .question-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .q-group-mini {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #031524;
+      background: linear-gradient(135deg, #38bdf8, #2dd4bf);
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .q-badge {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 7px 16px;
+      border-radius: 999px;
+    }
+
+    .q-box {
+      background: rgba(6, 18, 30, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 28px 28px;
+      margin-bottom: 22px;
+    }
+
+    .q-text {
+      font-size: clamp(1.2rem, 2.3vw, 1.48rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.5;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 13px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1.06rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-bright);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
+      animation: shake 0.36s ease;
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--error);
+      border-color: var(--error-bright);
+      color: #ffffff;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-bright);
+      box-shadow: 0 0 26px rgba(16, 185, 129, 0.32);
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--success);
+      border-color: var(--success-bright);
+      color: #032217;
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20% {
+        transform: translateX(-7px);
+      }
+
+      40% {
+        transform: translateX(7px);
+      }
+
+      60% {
+        transform: translateX(-5px);
+      }
+
+      80% {
+        transform: translateX(5px);
+      }
+    }
+
+    .feedback-bar {
+      margin-top: 22px;
+      min-height: 58px;
+      border-radius: 16px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .feedback-bar.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .feedback-bar.is-wrong {
+      background: var(--error-bg);
+      border: 1px solid var(--error-bright);
+      color: #fecaca;
+    }
+
+    .feedback-bar.is-correct {
+      background: var(--success-bg);
+      border: 1px solid var(--success-bright);
+      color: #d1fae5;
+    }
+
+    .feedback-msg {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 880px) {
+      .start-screen.active {
+        grid-template-columns: 1fr;
+        padding: 36px 24px;
+      }
+
+      .sonar-panel {
+        min-height: 240px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 12px;
+      }
+
+      .screen {
+        padding: 24px 18px;
+      }
+
+      .tiles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .tile {
+        min-height: 152px;
+        padding: 18px 12px;
+      }
+
+      .status-strip {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .progress-info {
+        justify-content: space-between;
+      }
+
+      .start-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app-shell">
+    <!-- Màn hình khởi đầu thuyết trình -->
+    <section id="start-screen" class="screen start-screen active">
+      <div class="start-content">
+        <div class="group-tag">
+          <span class="group-dot" aria-hidden="true"></span>
+          Nhóm 3 &bull; Bài Thuyết Trình
+        </div>
+        <h1 class="start-title">
+          Ứng Dụng <span>Sóng Siêu Âm</span> Trong Y Tế
+        </h1>
+        <p class="start-desc">
+          Phần trò chơi trắc nghiệm tương tác gồm 8 ô câu hỏi về nguyên lý tạo sóng,
+          tốc độ truyền qua mô mềm và ứng dụng chẩn đoán hình ảnh y khoa.
+        </p>
+
+        <div class="start-meta-grid">
+          <div class="meta-card">
+            <strong>08 Ô</strong>
+            <span>Câu hỏi tương tác</span>
+          </div>
+          <div class="meta-card">
+            <strong>Tự do / Ngẫu nhiên</strong>
+            <span>Chọn ô bất kỳ</span>
+          </div>
+          <div class="meta-card">
+            <strong>Nhóm 3</strong>
+            <span>Trình bày &amp; dẫn dắt</span>
+          </div>
+        </div>
+
+        <div class="start-actions">
+          <button id="btn-start" class="btn btn-primary" type="button">
+            Vào giao diện chính &rarr;
+          </button>
+          <button id="btn-fullscreen-start" class="btn btn-secondary" type="button">
+            ⛶ Toàn màn hình
+          </button>
+        </div>
+      </div>
+
+      <aside class="sonar-panel" aria-hidden="true">
+        <div class="sonar-rings">
+          <div class="sonar-ring"></div>
+          <div class="sonar-ring"></div>
+          <div class="sonar-ring"></div>
+          <div class="sonar-core">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12h3l2-6 4 12 3-8 2 4h6" />
+            </svg>
+          </div>
+        </div>
+        <div class="sonar-caption">Chẩn Đoán Siêu Âm Y Khoa</div>
+        <div class="sonar-sub">Tần số 1 MHz – 10 MHz &bull; Phản xạ sóng cơ</div>
+      </aside>
+    </section>
+
+    <!-- Giao diện chính: Bảng 8 ô thuyết trình -->
+    <section id="board-screen" class="screen">
+      <div class="board-topbar">
+        <div class="board-brand">
+          <div class="group-pill">Nhóm 3</div>
+          <div class="board-heading">
+            <h2>Bảng 8 Ô Câu Hỏi Sóng Siêu Âm</h2>
+            <p>Mời các bạn chọn một ô bất kỳ hoặc quay chọn ngẫu nhiên để trả lời</p>
+          </div>
+        </div>
+
+        <div class="board-actions">
+          <button id="btn-random" class="btn btn-random" type="button">🎲 Chọn ngẫu nhiên</button>
+          <button id="btn-sound" class="btn btn-secondary" type="button" aria-pressed="true">🔊 Âm thanh: Bật</button>
+          <button id="btn-fullscreen-board" class="btn btn-secondary" type="button">⛶ Toàn màn hình</button>
+          <button id="btn-reset" class="btn btn-secondary" type="button">↺ Làm lại</button>
+        </div>
+      </div>
+
+      <div class="status-strip">
+        <div class="progress-info">
+          <span class="progress-badge" id="progress-percent">0%</span>
+          <span id="progress-text" class="progress-label">Đã mở khóa: 0 / 8 ô</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="tiles-grid" class="tiles-grid" role="list"></div>
+
+      <div id="complete-banner" class="complete-banner">
+        <div>
+          <strong>🎉 Xuất sắc! Đã hoàn thành toàn bộ 8/8 câu hỏi cùng Nhóm 3!</strong>
+          <span>Tất cả các ô câu hỏi đã chuyển xanh. Cảm ơn thầy cô và các bạn đã tham gia!</span>
+        </div>
+        <button id="btn-replay" class="btn btn-primary" type="button" style="padding: 12px 24px; font-size: 0.96rem;">
+          Chơi lại từ đầu
+        </button>
+      </div>
+
+      <div class="board-footer-note">
+        <span>Trình bày: <strong>Nhóm 3</strong> &bull; Chuyên đề Sóng Siêu Âm Trong Y Tế</span>
+        <button id="btn-home" class="btn btn-secondary" type="button" style="padding: 7px 12px; font-size: 0.84rem;">
+          ⌂ Màn hình mở đầu
+        </button>
+      </div>
+    </section>
+
+    <!-- Giao diện câu hỏi -->
+    <section id="question-screen" class="screen">
+      <div class="question-topbar">
+        <button id="btn-back" class="btn btn-secondary" type="button">&larr; Quay về bảng 8 ô</button>
+        <div class="question-meta">
+          <span class="q-group-mini">Nhóm 3</span>
+          <span id="q-badge" class="q-badge">Câu 1 / 8</span>
+        </div>
+      </div>
+
+      <div class="q-box">
+        <p id="q-text" class="q-text"></p>
+      </div>
+
+      <div id="options-list" class="options-list"></div>
+
+      <div id="feedback-bar" class="feedback-bar" aria-live="polite">
+        <span id="feedback-msg" class="feedback-msg"></span>
+        <button id="btn-return-now" class="btn btn-success-return" type="button" style="display: none;">
+          Về giao diện chính &rarr;
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        question: "Tần số phổ biến của sóng siêu âm trong y tế khoảng:",
+        options: [
+          { key: "A", text: "20Hz đến 20kHz" },
+          { key: "B", text: "1MHz đến 10MHz" },
+          { key: "C", text: "30kHz đến 300kHz" },
+          { key: "D", text: "100Hz đến 1kHz" }
+        ],
+        answer: "B"
+      },
+      {
+        id: 2,
+        question: "Trong kĩ thuật siêu âm y tế, sóng siêu âm thường được tạo ra nhờ bộ biến đổi điện – cơ làm bằng:",
+        options: [
+          { key: "A", text: "lõi sắt non." },
+          { key: "B", text: "thạch anh hoặc gốm áp điện." },
+          { key: "C", text: "cuộn dây dẫn." },
+          { key: "D", text: "nam châm vĩnh cửu." }
+        ],
+        answer: "B"
+      },
+      {
+        id: 3,
+        question: "Tốc độ truyền sóng siêu âm qua mô mềm cơ thể người có giá trị xấp xỉ:",
+        options: [
+          { key: "A", text: "340 m/s" },
+          { key: "B", text: "1500 m/s" },
+          { key: "C", text: "3000 m/s" },
+          { key: "D", text: "3500 m/s" }
+        ],
+        answer: "B"
+      },
+      {
+        id: 4,
+        question: "Khi siêu âm y tế, bác sĩ thường bôi một lớp gel lên da trước khi đặt đầu dò nhằm mục đích chính là:",
+        options: [
+          { key: "A", text: "làm mát đầu dò siêu âm." },
+          { key: "B", text: "tăng tần số của sóng siêu âm." },
+          { key: "C", text: "giảm sự phản xạ mạnh tại lớp không khí giữa đầu dò và da." },
+          { key: "D", text: "tiêu diệt vi khuẩn trên bề mặt da." }
+        ],
+        answer: "C"
+      },
+      {
+        id: 5,
+        question: "Nguyên tắc cơ bản để tạo ảnh trong chẩn đoán siêu âm là dựa vào hiện tượng:",
+        options: [
+          { key: "A", text: "giao thoa sóng âm." },
+          { key: "B", text: "phản xạ sóng siêu âm tại mặt phân cách giữa các môi trường." },
+          { key: "C", text: "nhiễu xạ sóng điện từ." },
+          { key: "D", text: "hấp thụ hoàn toàn sóng âm của xương." }
+        ],
+        answer: "B"
+      },
+      {
+        id: 6,
+        question: "Trong siêu âm y học, kiểu siêu âm nào cho hình ảnh hai chiều theo thời gian thực, thường dùng để kiểm tra thai nhi thay thế cho tia X?",
+        options: [
+          { key: "A", text: "Kiểu A." },
+          { key: "B", text: "Kiểu M." },
+          { key: "C", text: "Kiểu B." },
+          { key: "D", text: "Siêu âm tĩnh." }
+        ],
+        answer: "C"
+      },
+      {
+        id: 7,
+        question: "Khi sóng siêu âm đi qua các mô, điều gì xảy ra khi gặp mô có mật độ khác nhau?",
+        options: [
+          { key: "A", text: "Chúng sẽ không bị thay đổi." },
+          { key: "B", text: "Một phần sóng sẽ bị phản xạ và một phần sóng sẽ bị truyền qua." },
+          { key: "C", text: "Tất cả sóng bị hấp thụ." },
+          { key: "D", text: "Tất cả sóng sẽ được phản xạ." }
+        ],
+        answer: "B"
+      },
+      {
+        id: 8,
+        question: "Nguyên lí hoạt động của bộ biến đổi điện - cơ trong tạo sóng siêu âm là:",
+        options: [
+          { key: "A", text: "Chuyển đổi điện năng thành sóng cơ học." },
+          { key: "B", text: "Chuyển đổi sóng âm thành ánh sáng." },
+          { key: "C", text: "Chuyển đổi sóng điện từ thành sóng cơ học." },
+          { key: "D", text: "Chuyển đổi sóng cơ học thành điện năng." }
+        ],
+        answer: "A"
+      }
+    ];
+
+    const state = {
+      solvedIds: new Set(),
+      currentQuestionId: null,
+      soundEnabled: true,
+      isTransitioning: false,
+      spinTimer: null,
+      audioCtx: null
+    };
+
+    const screens = {
+      start: document.getElementById("start-screen"),
+      board: document.getElementById("board-screen"),
+      question: document.getElementById("question-screen")
+    };
+
+    const tilesGrid = document.getElementById("tiles-grid");
+    const progressText = document.getElementById("progress-text");
+    const progressPercent = document.getElementById("progress-percent");
+    const progressFill = document.getElementById("progress-fill");
+    const completeBanner = document.getElementById("complete-banner");
+    const btnRandom = document.getElementById("btn-random");
+    const btnSound = document.getElementById("btn-sound");
+
+    const qBadge = document.getElementById("q-badge");
+    const qText = document.getElementById("q-text");
+    const optionsList = document.getElementById("options-list");
+    const feedbackBar = document.getElementById("feedback-bar");
+    const feedbackMsg = document.getElementById("feedback-msg");
+    const btnReturnNow = document.getElementById("btn-return-now");
+
+    const fullscreenBtns = [
+      document.getElementById("btn-fullscreen-start"),
+      document.getElementById("btn-fullscreen-board")
+    ];
+
+    function ensureAudioContext() {
+      if (!state.audioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          state.audioCtx = new AudioCtx();
+        }
+      }
+      if (state.audioCtx && state.audioCtx.state === "suspended") {
+        state.audioCtx.resume();
+      }
+      return state.audioCtx;
+    }
+
+    // Âm thanh "tẹt tẹt" khi trả lời sai
+    function playWrongSound() {
+      if (!state.soundEnabled) return;
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const pulses = [0, 0.16];
+
+      pulses.forEach((offset) => {
+        const start = now + offset;
+        const duration = 0.12;
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc1.type = "sawtooth";
+        osc2.type = "square";
+        osc1.frequency.setValueAtTime(165, start);
+        osc1.frequency.exponentialRampToValueAtTime(125, start + duration);
+        osc2.frequency.setValueAtTime(173, start);
+        osc2.frequency.exponentialRampToValueAtTime(130, start + duration);
+
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.18, start + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(start);
+        osc2.start(start);
+        osc1.stop(start + duration + 0.02);
+        osc2.stop(start + duration + 0.02);
+      });
+    }
+
+    // Âm thanh "tinggggg" vang sáng khi trả lời đúng
+    function playCorrectSound() {
+      if (!state.soundEnabled) return;
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const harmonics = [
+        { freq: 1046.5, amp: 0.24, decay: 1.45 }, // C6
+        { freq: 1567.98, amp: 0.12, decay: 1.15 }, // G6
+        { freq: 2093.0, amp: 0.1, decay: 0.95 }   // C7
+      ];
+
+      harmonics.forEach((h) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(h.freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(h.amp, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + h.decay);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + h.decay + 0.05);
+      });
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach((el) => el.classList.remove("active"));
+      screens[name].classList.add("active");
+    }
+
+    function renderBoard() {
+      tilesGrid.innerHTML = "";
+
+      QUESTIONS.forEach((q) => {
+        const isSolved = state.solvedIds.has(q.id);
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "tile" + (isSolved ? " solved" : "");
+        tile.dataset.id = String(q.id);
+        tile.setAttribute("role", "listitem");
+
+        const padNum = String(q.id).padStart(2, "0");
+        tile.innerHTML = `
+          <div class="tile-header">
+            <span>Ô số ${padNum}</span>
+            <span class="tile-dot"></span>
+          </div>
+          <div class="tile-num">${isSolved ? "✓" : q.id}</div>
+          <div class="tile-footer">
+            <div class="tile-title">Câu hỏi ${q.id}</div>
+            <div class="tile-status">${isSolved ? "Đã hoàn thành" : "Bấm để mở"}</div>
+          </div>
+        `;
+
+        tile.addEventListener("click", () => {
+          if (state.isTransitioning) return;
+          openQuestion(q.id);
+        });
+
+        tilesGrid.appendChild(tile);
+      });
+
+      const solvedCount = state.solvedIds.size;
+      const pct = Math.round((solvedCount / QUESTIONS.length) * 100);
+      progressPercent.textContent = `${pct}%`;
+      progressText.textContent = `Đã mở khóa: ${solvedCount} / ${QUESTIONS.length} ô`;
+      progressFill.style.width = `${pct}%`;
+      completeBanner.classList.toggle("show", solvedCount === QUESTIONS.length);
+      btnRandom.disabled = state.isTransitioning;
+    }
+
+    function openQuestion(id) {
+      state.isTransitioning = false;
+      state.currentQuestionId = id;
+
+      const q = QUESTIONS.find((item) => item.id === id);
+      if (!q) return;
+
+      qBadge.textContent = `Câu ${q.id} / ${QUESTIONS.length}`;
+      qText.textContent = `Câu ${q.id}. ${q.question}`;
+
+      feedbackBar.className = "feedback-bar";
+      feedbackMsg.textContent = "";
+      btnReturnNow.style.display = "none";
+
+      optionsList.innerHTML = "";
+      const alreadySolved = state.solvedIds.has(q.id);
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.key = opt.key;
+
+        if (alreadySolved) {
+          btn.disabled = true;
+          if (opt.key === q.answer) {
+            btn.classList.add("correct");
+          }
+        }
+
+        btn.innerHTML = `
+          <span class="option-key">${opt.key}</span>
+          <span class="option-text">${opt.text}</span>
+        `;
+
+        btn.addEventListener("click", () => handleSelectOption(q, opt.key, btn));
+        optionsList.appendChild(btn);
+      });
+
+      if (alreadySolved) {
+        feedbackBar.className = "feedback-bar show is-correct";
+        feedbackMsg.textContent = "Câu hỏi này đã được trả lời đúng.";
+        btnReturnNow.style.display = "inline-flex";
+      }
+
+      showScreen("question");
+    }
+
+    function handleSelectOption(question, chosenKey, chosenBtn) {
+      if (state.solvedIds.has(question.id)) return;
+
+      if (chosenKey === question.answer) {
+        state.solvedIds.add(question.id);
+
+        Array.from(optionsList.children).forEach((btn) => {
+          btn.classList.remove("wrong");
+          btn.disabled = true;
+        });
+        chosenBtn.classList.add("correct");
+
+        playCorrectSound();
+
+        feedbackBar.className = "feedback-bar show is-correct";
+        feedbackMsg.textContent = "Yeah bạn đã chọn đáp án chính xác 🎉";
+        btnReturnNow.style.display = "inline-flex";
+      } else {
+        chosenBtn.classList.remove("wrong");
+        void chosenBtn.offsetWidth;
+        chosenBtn.classList.add("wrong");
+
+        playWrongSound();
+
+        feedbackBar.className = "feedback-bar show is-wrong";
+        feedbackMsg.textContent = "Huhu bạn đã chọn sai rùi 😢 Hãy thử chọn đáp án khác nhé!";
+        btnReturnNow.style.display = "none";
+      }
+    }
+
+    function returnToBoard() {
+      state.isTransitioning = false;
+      state.currentQuestionId = null;
+      renderBoard();
+      showScreen("board");
+    }
+
+    function pickRandomTile() {
+      if (state.isTransitioning) return;
+
+      const unsolved = QUESTIONS.filter((q) => !state.solvedIds.has(q.id));
+      const pool = unsolved.length > 0 ? unsolved : QUESTIONS;
+      const target = pool[Math.floor(Math.random() * pool.length)];
+
+      const tileElements = Array.from(tilesGrid.querySelectorAll(".tile"));
+      if (tileElements.length === 0) return;
+
+      state.isTransitioning = true;
+      btnRandom.disabled = true;
+
+      const spinDurationMs = 4600;
+      const lockHoldMs = 400;
+      const startTime = performance.now();
+      let lastPreviewId = null;
+
+      const updateCountdownLabel = (remainingMs) => {
+        const secs = Math.max(1, Math.ceil(remainingMs / 1000));
+        btnRandom.textContent = `🎲 Đang chọn (${secs}s)...`;
+      };
+
+      updateCountdownLabel(spinDurationMs + lockHoldMs);
+
+      function stepSpin() {
+        const elapsed = performance.now() - startTime;
+        const progress = Math.min(1, elapsed / spinDurationMs);
+        updateCountdownLabel(spinDurationMs + lockHoldMs - elapsed);
+
+        tileElements.forEach((el) => el.classList.remove("picking"));
+
+        if (progress >= 1) {
+          const finalEl = tilesGrid.querySelector(`.tile[data-id="${target.id}"]`);
+          if (finalEl) finalEl.classList.add("picking");
+
+          state.spinTimer = setTimeout(() => {
+            if (finalEl) finalEl.classList.remove("picking");
+            state.spinTimer = null;
+            state.isTransitioning = false;
+            btnRandom.disabled = false;
+            btnRandom.textContent = "🎲 Chọn ngẫu nhiên";
+            openQuestion(target.id);
+          }, lockHoldMs);
+          return;
+        }
+
+        const candidates = pool.length > 1
+          ? pool.filter((q) => q.id !== lastPreviewId)
+          : pool;
+        const randomPreview = candidates[Math.floor(Math.random() * candidates.length)];
+        lastPreviewId = randomPreview.id;
+
+        const previewEl = tilesGrid.querySelector(`.tile[data-id="${randomPreview.id}"]`);
+        if (previewEl) previewEl.classList.add("picking");
+
+        // Giãn dần tốc độ quay trong 4.6s rồi dừng 0.4s ở ô được chọn (tổng 5s)
+        const nextDelay = Math.round(65 + Math.pow(progress, 2) * 240);
+        state.spinTimer = setTimeout(stepSpin, nextDelay);
+      }
+
+      stepSpin();
+    }
+
+    function cancelRandomSpin() {
+      clearTimeout(state.spinTimer);
+      state.spinTimer = null;
+      state.isTransitioning = false;
+      btnRandom.disabled = false;
+      btnRandom.textContent = "🎲 Chọn ngẫu nhiên";
+      tilesGrid.querySelectorAll(".tile.picking").forEach((el) => el.classList.remove("picking"));
+    }
+
+    function resetQuiz() {
+      cancelRandomSpin();
+      state.solvedIds.clear();
+      state.currentQuestionId = null;
+      renderBoard();
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => { });
+      } else {
+        document.exitFullscreen?.().catch(() => { });
+      }
+    }
+
+    function syncFullscreenLabels() {
+      const isFs = Boolean(document.fullscreenElement);
+      fullscreenBtns.forEach((btn) => {
+        if (btn) btn.textContent = isFs ? "✕ Thoát toàn màn hình" : "⛶ Toàn màn hình";
+      });
+    }
+
+    fullscreenBtns.forEach((btn) => {
+      if (btn) btn.addEventListener("click", toggleFullscreen);
+    });
+    document.addEventListener("fullscreenchange", syncFullscreenLabels);
+
+    document.getElementById("btn-start").addEventListener("click", () => {
+      ensureAudioContext();
+      renderBoard();
+      showScreen("board");
+    });
+
+    document.getElementById("btn-home").addEventListener("click", () => {
+      cancelRandomSpin();
+      showScreen("start");
+    });
+
+    btnRandom.addEventListener("click", () => {
+      ensureAudioContext();
+      pickRandomTile();
+    });
+
+    btnSound.addEventListener("click", () => {
+      ensureAudioContext();
+      state.soundEnabled = !state.soundEnabled;
+      btnSound.textContent = state.soundEnabled ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+      btnSound.setAttribute("aria-pressed", String(state.soundEnabled));
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", resetQuiz);
+    document.getElementById("btn-replay").addEventListener("click", resetQuiz);
+    document.getElementById("btn-back").addEventListener("click", returnToBoard);
+    btnReturnNow.addEventListener("click", returnToBoard);
+
+    document.addEventListener("keydown", (e) => {
+      if (!screens.question.classList.contains("active")) return;
+      if (e.key === "Escape") {
+        returnToBoard();
+        return;
+      }
+      const keyMap = { "1": "A", "2": "B", "3": "C", "4": "D", a: "A", b: "B", c: "C", d: "D" };
+      const mapped = keyMap[e.key.toLowerCase()];
+      if (mapped) {
+        const btn = optionsList.querySelector(`.option-btn[data-key="${mapped}"]`);
+        if (btn && !btn.disabled) btn.click();
+      }
+    });
+  </script>
+</body>
+
+</html>
